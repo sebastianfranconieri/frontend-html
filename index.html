@@ -105,13 +105,14 @@
       display: flex;
       gap: 20px;
       padding: 90px 90px;
-      flex-wrap:nowrap;
+      flex-wrap: wrap;
     }
  
    .card {
       flex: 1;
       border: 1px solid #fff;
       padding: 30px;
+      min-width: 280px;
     }
  
    .card img {
@@ -151,8 +152,8 @@
     }
     
     .article-flex {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       margin-top: 20px;
     }
 
@@ -160,7 +161,6 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      width: 50%;
       padding: 15px;
     }
 
@@ -179,7 +179,7 @@
     }
 
     .flex:nth-child(3) {
-      width: 100%;
+      grid-column: 1 / -1;
     }
 
     .film-roll {
@@ -350,7 +350,10 @@
 
     @media screen and (max-width: 640px) {
       header {
-        padding: 0 15px;
+        padding: 10px 15px;
+        height: auto;
+        flex-direction: column;
+        gap: 8px;
       }
 
       .logo { 
@@ -407,17 +410,13 @@
         margin-bottom: 8px;
       }
 
-      .article-header p {
-        color: rgba(243, 114, 9, .9)
-      }
-
       .content {
         flex-direction: column;
         padding: 15px;
       }
 
-      .flex {
-        width: 100% !important;
+      .article-flex {
+        grid-template-columns: 1fr;
       }
 
       .film-roll {

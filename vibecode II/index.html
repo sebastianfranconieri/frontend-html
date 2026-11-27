@@ -76,7 +76,6 @@
             font-family: var(--font-display);
             font-size: clamp(1.2rem, 3vw, 2.2rem);
             white-space: nowrap;
-            animation: reveal 1.5s ease both;
         }
 
         .brand img { height: 40px; width: auto; }
@@ -204,7 +203,7 @@
             cursor: default;
         }
 
-        .rail-toggle:focus-visible { outline: 2px solid var(--accent); }
+        #rail-toggle:focus-visible + .rail-toggle { outline: 2px solid var(--accent); }
 
         .rail-list { list-style: none; padding: 15px 0; }
 
@@ -250,7 +249,7 @@
         .footer-col--right { text-align: right; }
         .footer-col ul { display: flex; gap: 15px; list-style: none; }
         .footer-col--right ul { justify-content: flex-end; }
-        .site-footer .brand { font-size: 1.6rem; animation: none; }
+        .site-footer .brand { font-size: 1.6rem; }
 
         /* ===== 7. Tablet ===== */
         @media (max-width: 1000px) {
@@ -281,15 +280,16 @@
                 width: 100%;
                 padding: 15px 20px;
                 box-shadow: none;
+                transition: none;
             }
             .rail-toggle { cursor: pointer; }
-            .rail-toggle .rail-text { flex-direction: row; gap: 6px; opacity: 1; }            
+            .rail-toggle .rail-text { flex-direction: row; gap: 6px; opacity: 1; transition: none; }            
             .rail-list {
                 display: none;
                 justify-content: space-between;
                 padding: 15px 0 0;
             }
-            .side-rail.is-open .rail-list { display: flex; }
+            #rail-toggle:checked ~ .rail-list { display: flex; }
             .rail-list a { margin: 0; padding: 6px; }
             .rail-icon { width: 25px; min-width: 25px; height: 25px; }
             .rail-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -390,13 +390,14 @@
 
             <div class="rail-slot">
                 <aside class="side-rail" aria-label="Meet the crew">
-                    <button class="rail-toggle" type="button" aria-expanded="false" aria-controls="rail-list">
+                    <input type="checkbox" id="rail-toggle" class="visually-hidden">
+                    <label class="rail-toggle" for="rail-toggle">
                         <img class="rail-icon" src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/icons/stars.svg" alt="">
                         <span class="rail-text">
                             <strong>Ren &amp; Sebastian</strong>
                             <span>Meet the crew!</span>
                         </span>
-                    </button>
+                    </label>
                     <ul class="rail-list" id="rail-list">
                         <li><a href="#"><img class="rail-icon" src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/icons/person-vcard-fill.svg" alt=""><span class="rail-label">About Us</span></a></li>
                         <li><a href="#"><img class="rail-icon" src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/icons/linkedin.svg" alt=""><span class="rail-label">LinkedIn</span></a></li>
@@ -429,14 +430,5 @@
         </div>
     </footer>
 
-    <script>
-        // Mobile: the crew rail opens/closes with a real button (keyboard + screen-reader friendly)
-        const rail = document.querySelector('.side-rail');
-        const toggle = rail.querySelector('.rail-toggle');
-        toggle.addEventListener('click', () => {
-            const open = rail.classList.toggle('is-open');
-            toggle.setAttribute('aria-expanded', String(open));
-        });
-    </script>
 </body>
 </html>

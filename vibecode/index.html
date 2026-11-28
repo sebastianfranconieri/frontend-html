@@ -186,7 +186,7 @@
         }
 
         .side-rail:hover,
-        .side-rail:focus-within {
+        .side-rail:has(:focus-visible) {
             width: var(--rail-open);
             box-shadow: -10px 10px 25px rgba(0, 0, 0, 0.8);
         }
@@ -229,9 +229,9 @@
         }
 
         .side-rail:hover .rail-label,
-        .side-rail:focus-within .rail-label,
+        .side-rail:has(:focus-visible) .rail-label,
         .side-rail:hover .rail-text,
-        .side-rail:focus-within .rail-text { opacity: 1; }
+        .side-rail:has(:focus-visible) .rail-text { opacity: 1; }
 
         .rail-text { display: flex; flex-direction: column; font-size: 14px; }
         .rail-text strong { font-size: 15px; }
